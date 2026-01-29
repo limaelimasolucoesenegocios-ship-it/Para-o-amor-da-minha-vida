@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Meu Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-texto: #4e342e;
+            --cor-detalhe: #d88181;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Usando a imagem Ghibli como fundo */
+            background: url('https://googleusercontent.com/image_generation_content/0') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Camada para escurecer um pouco o fundo e dar leitura */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 25px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--cor-detalhe);
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        #mensagem-display {
+            font-size: 1.15rem;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: var(--cor-texto);
+            line-height: 1.6;
+            font-weight: 500;
+            transition: all 0.6s ease;
+        }
+
+        .btn-love {
+            background-color: var(--cor-detalhe);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(216, 129, 129, 0.4);
+            transition: transform 0.2s, background-color 0.3s;
+            outline: none;
+        }
+
+        .btn-love:active {
+            transform: scale(0.95);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <span class="icon">✉️</span>
+        <h1>Para Meu Amor</h1>
+        
+        <div id="mensagem-display">
+            Clique no botão para ler um dos motivos do meu sorriso...
+        </div>
+        
+        <button class="btn-love" onclick="novaFrase()">Abrir Bilhete</button>
+    </div>
+
+<script>
+    const frases = [
+        "Você é para mim a coisa mais linda. Ter você é um sonho realizado.",
+        "Teu cheiro me puxa, tua pele me prende, teu olhar me desmonta.",
+        "Eu te amo não por quem você é, mas por quem eu sou quando estou com você.",
+        "Só de pensar em você meu dia fica melhor.",
+        "Tudo o que eu mais desejo é ser o motivo do seu sorriso todas as manhãs.",
+        "Com você, o mundo fica mais bonito.",
+        "Você tem uma luz que ilumina qualquer ambiente.",
+        "Tem uma luz em você que não dá pra ignorar. Como eu amo te admirar!",
+        "Seis olhos têm um brilho que me deixa sem fôlego.",
+        "Quero envelhecer ao seu lado, rindo das mesmas lembranças.",
+        "Você é o meu presente perfeito e o meu futuro sonhado.",
+        "No infinito do universo, eu escolheria você todas as vezes.",
+        "Meu coração escolheu você para bater mais forte, para sempre.",
+        "Você é o meu sol, que ilumina todos os meus dias.",
+        "Se o amor fosse crime, eu seria culpado por te amar tanto."
+    ];
+
+    function novaFrase() {
+        const display = document.getElementById('mensagem-display');
+        display.style.opacity = 0;
+        
+        setTimeout(() => {
+            const indice = Math.floor(Math.random() * frases.length);
+            display.innerText = frases[indice];
+            display.style.opacity = 1;
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
